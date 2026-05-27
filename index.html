@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Магазин мебели</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner container">
+      <div class="logo">
+        <span class="logo-letter">М</span>
+        <span class="logo-name">агазин мебели</span>
+      </div>
+
+      <nav class="category-nav" id="categoryNav">
+        <button class="cat-btn active" data-cat="all">Все</button>
+        <button class="cat-btn" data-cat="диваны">Диваны</button>
+        <button class="cat-btn" data-cat="кровати">Кровати</button>
+        <button class="cat-btn" data-cat="столы">Столы</button>
+        <button class="cat-btn" data-cat="стулья">Стулья</button>
+        <button class="cat-btn" data-cat="шкафы">Шкафы</button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="search-box">
+          <input type="search" id="searchInput" class="search-input" placeholder="Поиск по названию…" autocomplete="off" />
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+        </div>
+
+        <select id="sortSelect" class="sort-select">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Цена: по возрастанию</option>
+          <option value="price-desc">Цена: по убыванию</option>
+        </select>
+
+        <button class="theme-btn" id="themeBtn" title="Переключить тему">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button class="cart-btn" id="cartBtn" title="Корзина">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content container">
+      <p class="hero-label">Добро пожаловать</p>
+      <h1 class="hero-title">Мебель для <em>вашего</em> дома</h1>
+      <p class="hero-desc">Качественная мебель с доставкой. Выбирайте из пяти категорий.</p>
+      <button class="btn-main" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Смотреть каталог</button>
+    </div>
+    <div class="hero-bg-circle"></div>
+  </section>
+
+  <main class="catalog container" id="catalog">
+    <div class="catalog-header">
+      <h2 class="catalog-title">Каталог товаров</h2>
+      <span class="catalog-count" id="catalogCount"></span>
+    </div>
+    <div class="products-grid" id="productGrid"></div>
+    <p class="empty-message" id="emptyMsg" hidden>Ничего не найдено. Попробуйте изменить запрос или сбросить фильтр.</p>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="footer-inner container">
+      <div class="footer-about">
+        <div class="logo">
+          <span class="logo-letter">М</span>
+          <span class="logo-name">агазин мебели</span>
+        </div>
+        <p>Большой выбор мебели для дома и офиса. Работаем с 2020 года.</p>
+      </div>
+      <div class="footer-contacts">
+        <h3>Контакты</h3>
+        <p>📍 г. Ставрополь, ул. Пушкина, 7</p>
+        <p>📞 +7 (909) 707-77-77</p>
+        <p>✉️ info@magazin-mebeli.ru</p>
+        <button class="btn-outline" id="feedbackBtn">Написать нам</button>
+      </div>
+      <div class="footer-schedule">
+        <h3>Режим работы</h3>
+        <p>Пн–Пт: 9:00 – 21:00</p>
+        <p>Сб–Вс: 10:00 – 20:00</p>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 Магазин мебели. Курсовой проект — Кулябцев Б.М., группа ПИЖ-б-о-25-2</p>
+  </footer>
+
+  <!-- Модальное окно: детальная страница товара -->
+  <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal modal-product">
+      <button class="modal-close" id="closeProductModal">✕</button>
+      <div class="product-modal-img">
+        <img id="pmImg" src="" alt="" />
+      </div>
+      <div class="product-modal-info">
+        <span class="product-modal-cat" id="pmCat"></span>
+        <h2 id="pmTitle"></h2>
+        <div class="stars" id="pmStars"></div>
+        <p class="product-modal-desc" id="pmDesc"></p>
+        <p class="product-modal-price" id="pmPrice"></p>
+        <button class="btn-main" id="pmAddBtn">В корзину</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: корзина -->
+  <div class="modal-overlay" id="cartModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal modal-cart">
+      <button class="modal-close" id="closeCartModal">✕</button>
+      <h2>Корзина</h2>
+      <div class="cart-items" id="cartList"></div>
+      <p class="cart-empty-msg" id="cartEmpty" hidden>Корзина пуста. Выберите товары из каталога.</p>
+      <div class="cart-bottom" id="cartFooter">
+        <div class="cart-total-line">Итого: <strong id="cartTotal">0 ₽</strong></div>
+        <button class="btn-main" id="checkoutBtn">Оформить заказ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: подтверждение заказа -->
+  <div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal modal-order">
+      <div class="order-ok">
+        <div class="order-ok-icon">✓</div>
+        <h2>Заказ оформлен!</h2>
+        <p>Спасибо за покупку. Мы свяжемся с вами в ближайшее время.</p>
+        <button class="btn-main" id="closeOrderModal">Продолжить покупки</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: форма обратной связи -->
+  <div class="modal-overlay" id="feedbackModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal modal-feedback">
+      <button class="modal-close" id="closeFeedbackModal">✕</button>
+      <h2>Обратная связь</h2>
+      <div class="form-group">
+        <label for="fbName">Имя <span class="required">*</span></label>
+        <input type="text" id="fbName" placeholder="Введите ваше имя" />
+        <span class="error-text" id="fbNameErr"></span>
+      </div>
+      <div class="form-group">
+        <label for="fbEmail">Email <span class="required">*</span></label>
+        <input type="email" id="fbEmail" placeholder="example@mail.ru" />
+        <span class="error-text" id="fbEmailErr"></span>
+      </div>
+      <div class="form-group">
+        <label for="fbMsg">Сообщение <span class="required">*</span></label>
+        <textarea id="fbMsg" rows="4" placeholder="Ваш вопрос или пожелание"></textarea>
+        <span class="error-text" id="fbMsgErr"></span>
+      </div>
+      <button class="btn-main btn-full" id="fbSendBtn">Отправить</button>
+      <p class="success-text" id="fbSuccess" hidden>✓ Сообщение отправлено! Мы ответим вам в ближайшее время.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
